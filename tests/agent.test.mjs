@@ -75,6 +75,11 @@ test('manual send and automated delivery share a suppression list',()=>{
 test('standalone script and static app stay in sync',()=>{
  const bundle=fs.readFileSync('docs/Relay.gs','utf8')
  const html=vm.runInNewContext(bundle+';relayPage_()')
- assert.equal(html,fs.readFileSync('docs/index.html','utf8'))
+ const loader=html.split('<script>')[1].split('</script>')[0]
+ let js
+ const document={createElement:()=>({style:{}}),body:{appendChild:e=>{if(e.textContent)js=e.textContent}}}
+ vm.runInNewContext(loader,{document,window:{addEventListener(){}},atob,TextDecoder})
+ assert.equal(html.replace(loader,()=>js),fs.readFileSync('docs/index.html','utf8'))
+ new vm.Script(js)
  new vm.Script(html.split('<script>')[1].split('</script>')[0])
 })
