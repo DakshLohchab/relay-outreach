@@ -1,0 +1,111 @@
+
+#relay{--fg:#202320;--muted:#676b69;--rule:#e3e5e3;--paper:#fff;--bg:#f7f8f6;--yellow:#ffd451;--accent:#f4b513;--green:#126a48;font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.015em;color:var(--fg);background:var(--bg);color-scheme:light}
+#relay *{box-sizing:border-box}
+#relay :is(h1,h2,h3,p){margin:0;line-height:1.35}
+#relay h1{font-size:clamp(26px,3.1vw,38px);letter-spacing:-.045em}
+#relay h2{font-size:21px;letter-spacing:-.035em}
+#relay h3{font-size:17px;letter-spacing:-.02em}
+#relay :is(small,.sub){display:block;font-size:14px;color:var(--muted)}
+#relay :is(button,a){cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:600;font-size:14px;line-height:1.35;color:inherit;text-decoration:none;padding:10px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;transition:background .15s,box-shadow .15s}
+#relay :is(button,a):hover{background:var(--bg);box-shadow:0 1px 4px #1111}
+#relay button:disabled{opacity:.48;cursor:default}
+#relay .primary{color:var(--paper);border-color:var(--fg);background:var(--fg)}
+#relay .primary:hover{opacity:.88}
+#relay .plain{border:0;background:transparent;padding:6px}
+#relay .gold{background:var(--yellow);border-color:var(--yellow);color:#211d14}
+#relay .danger{color:#bc3838}
+#relay .wrap{width:min(1160px,91%);margin:auto}
+#relay .row,#relay .bar{display:flex;align-items:center;gap:12px}
+#relay .bar{justify-content:space-between;flex-wrap:wrap}
+#relay .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#relay .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+#relay .top{background:var(--paper);border-bottom:1px solid var(--rule)}
+#relay .brand{font-size:25px;padding:0;letter-spacing:-1.3px;font-weight:750}
+#relay .brand span{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:var(--yellow);color:#202320}
+#relay nav{display:flex;gap:26px}
+#relay nav button{height:72px;border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent;padding:3px 3px 0;color:var(--muted);font-size:15px}
+#relay nav .on{color:var(--fg);border-bottom-color:var(--accent)}
+#relay .avatar{border-radius:50%;width:37px;height:37px;background:#ffedb2;color:#473916;border:1px solid #f4df9d}
+#relay main{padding:32px 0 56px;display:grid;gap:22px}
+#relay main>*{min-width:0}
+#relay .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#fff4c9,#ffdf75);border:1px solid #f4d97d;border-radius:19px;padding:30px 34px;color:#242219;isolation:isolate}
+#relay .scene{position:absolute;right:0;bottom:0;z-index:-1;height:100%;width:60%}
+#relay .eyebrow{font-weight:700;letter-spacing:1.65px;font-size:12px;display:flex;align-items:center;gap:7px;margin-bottom:9px}
+#relay .hero p{margin:4px 0 21px;color:#554d36;font-size:16px}
+#relay .pill{border-radius:50px;padding:5px 11px;display:inline-flex;align-items:center;gap:6px;background:#ffffffad;border:1px solid #4b3b151a;font-weight:550;font-size:13px}
+#relay .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#relay .panel,#relay .stat{border:1px solid var(--rule);background:var(--paper);border-radius:15px;box-shadow:0 2px 3px #16190c04}
+#relay .stat{display:flex;justify-content:start;text-align:left;gap:16px;padding:20px 22px;font-weight:500}
+#relay .stat strong{display:block;font-size:28px;letter-spacing:-.04em;margin-top:2px}
+#relay .symbol,#relay .logo{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:#fff2c1;color:#885907}
+#relay .logo{border:1px solid var(--rule);border-radius:10px;font-weight:800;font-size:15px;color:white;letter-spacing:-.04em}
+#relay svg{flex:none;vertical-align:middle}
+#relay .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(304px,32%);align-items:start;gap:20px}
+#relay .panel{overflow:hidden}
+#relay .pad{padding:22px}
+#relay .item{padding:16px 22px;border-top:1px solid var(--rule);display:flex;align-items:center;gap:14px;overflow-wrap:anywhere}
+#relay .item small{margin-top:2px}#relay #error:empty{display:none}#relay #error{font-size:14px}
+#relay .stack{display:grid;gap:16px;min-width:0}
+#relay .tag{font-size:13px;line-height:1.4;font-weight:600;padding:4px 9px;border-radius:7px;background:#e6f0ff;color:#245493;white-space:nowrap}
+#relay .tag.t1{background:#e1f6ec;color:#186146}
+#relay .tag.t2{background:#f0eafd;color:#6a46a3}
+#relay .track{height:6px;background:var(--rule);border-radius:5px;overflow:hidden;margin-top:14px}
+#relay .track div{height:100%;background:var(--accent)}
+#relay .step{width:100%;border-radius:0;justify-content:flex-start;gap:13px;padding:16px 20px;border:0;border-top:1px solid var(--rule);text-align:left}
+#relay .step small{font-weight:400;margin-top:3px;font-size:13px}
+#relay .step .symbol{width:36px;height:36px;background:var(--bg);color:var(--fg)}
+#relay input:not([type=checkbox]),#relay textarea,#relay select{font:inherit;font-weight:400;font-size:16px;width:100%;max-width:100%;min-width:0;padding:10px 12px;background:var(--paper);border:1px solid #b8bdb9;color:inherit;border-radius:9px}
+#relay select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+#relay .bar select,#relay .actions select{width:auto;font-size:14px}
+#relay label{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
+#relay .check{display:flex;gap:8px;align-items:center;cursor:pointer}
+#relay input[type=checkbox]{width:18px;height:18px;accent-color:#9d6b00;flex:none;margin:0}
+#relay textarea{resize:vertical;line-height:1.55}
+#relay dialog{padding:0;border:1px solid var(--rule);border-radius:18px;color:var(--fg);background:var(--paper);width:min(570px,94%);max-height:91dvh;box-shadow:0 20px 70px #1113}
+#relay dialog::backdrop{background:#111a;backdrop-filter:blur(3px)}
+#relay .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#relay .note{padding:13px 15px;border-radius:10px;background:var(--bg);font-size:14px;overflow-wrap:anywhere}
+#relay .warn{background:#fff3cd;color:#654c0c}
+#relay .done{color:var(--green)}
+#relay #flash{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;max-width:90%;border-radius:12px;background:var(--fg);color:var(--paper);padding:12px 20px;font-size:15px}
+#relay #flash:empty,#relay [hidden]{display:none!important}
+#relay .bottom{font-size:13px;text-align:center;color:var(--muted)}
+#relay .listbtn{font-size:14px;padding:8px 11px}
+#relay .quiet{font-size:14px;color:var(--muted);font-weight:500}
+@media(max-width:960px){
+#relay .split{grid-template-columns:1fr}
+#relay .stat{gap:9px;padding:15px}
+#relay .stats{gap:10px}
+#relay .stat small{font-size:13px}
+#relay nav{gap:15px}
+#relay .scene{width:52%}
+#relay .hero{padding:24px}
+}
+@media(max-width:740px){
+#relay .wrap{width:93%}
+#relay .top .wrap{padding-top:13px;gap:3px}
+#relay nav{order:3;width:100%;justify-content:space-between;gap:0}
+#relay nav button{height:52px;font-size:14px}
+#relay nav svg{display:none}
+#relay main{padding:18px 0;gap:15px}
+#relay .hero{padding:20px 18px 115px}
+#relay .scene{width:100%;height:124px}
+#relay .hero p{font-size:14px;margin-bottom:14px}
+#relay .hero .actions{gap:5px}
+#relay .pill{font-size:12px;padding:4px 8px}
+#relay .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#relay .stat{gap:10px;padding:12px}
+#relay .stat strong{font-size:22px}
+#relay .symbol,#relay .logo{height:36px;width:36px;font-size:13px}
+#relay .item{padding:14px;gap:10px;flex-wrap:wrap}
+#relay .pad{padding:17px}
+#relay .item .tag{display:none}
+#relay .cols{grid-template-columns:1fr}
+#relay .item small{font-size:13px}
+#relay .contact .grow{flex-basis:70%}
+#relay .contact .actions{width:100%}
+#relay .contact .actions button{flex:1}
+#relay .item .listbtn{padding:8px}
+#relay .bar select{font-size:13px}
+#relay .bar h2{font-size:19px}
+}

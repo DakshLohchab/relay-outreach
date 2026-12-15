@@ -1,0 +1,7 @@
+.openai/
+dist/
+node_modules/
+.env*
+*.csv
+*.pdf
+.clasp.json

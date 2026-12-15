@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay | Google setup</title>
+<style>
+body{font:17px/1.6 system-ui;background:#f7f8f6;color:#202320;margin:0}main{width:min(90%,720px);margin:38px auto}section{padding:24px;background:white;border:1px solid #e3e5e3;border-radius:18px;margin-bottom:16px}h1,h2{line-height:1.2;letter-spacing:-.035em}h2{font-size:21px;margin:0 0 8px}a{color:inherit;font-weight:600}button{cursor:pointer;color:#fff;background:#202320;border:0;border-radius:9px;font:600 15px system-ui;padding:11px 16px;margin-right:12px}strong{background:#ffedb2}#status{position:sticky;top:5px;background:#ffdf75;border-radius:10px;text-align:center}textarea{box-sizing:border-box;width:100%;height:130px}</style></head><body>
+<main><a href="./">Relay dashboard</a><h1>Set up your email agent</h1>
+<p>Your private Google workspace hosts both the dashboard and the timer. Bookmark the private URL after deployment. Keep your résumé and contacts out of GitHub.</p>
+<div id="status" role="status"></div>
+<section><h2>1. Create a private project</h2>
+<p>Open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">Google Apps Script</a>. Name the new project Relay. Paste the full bundle into Code.gs, replacing the starter function. Save it.</p>
+<button data-file="Relay.gs">Copy Code.gs</button><a download href="Relay.gs">Download</a></section>
+<section><h2>2. Enable the required services</h2><p>In Project Settings, enable “Show appsscript.json manifest file in editor”. Return to the editor, open appsscript.json and replace its contents with the manifest below. Save.</p>
+<button data-file="appsscript.json">Copy manifest</button><a download href="appsscript.json">Download</a>
+<p>This grants access to identify the sender, send mail, manage the timer and store the campaign PDF using Google Drive. The app reads no inbox messages.</p></section>
+<section><h2>3. Deploy as a web app</h2><p>Choose Deploy, New deployment, then Web app. Set Execute as to <strong>Me</strong> and Who has access to <strong>Only myself</strong>. Review Google's permissions and authorize your project. Open the web app URL ending in /exec and bookmark it. You can save the link under Email agent on the public dashboard.</p></section>
+<section><h2>4. Start the timer</h2><p>In the private workspace, add your profile and PDF, then import your outreach contacts. Test first with your own email. Open Email agent, choose a daily cap and start. Your queue runs on Google even when your browser is closed. It sends once per address and stops when the list runs out. Pause or exclude people from Email agent.</p></section>
+<textarea hidden aria-label="Source code" readonly></textarea></main>
+<script>
+const msg=document.querySelector('#status'),box=document.querySelector('textarea')
+for(const b of document.querySelectorAll('button'))b.onclick=async()=>{
+ try{
+ const r=await fetch('./'+b.dataset.file,{cache:'no-store'})
+ if(!r.ok)throw Error('Check the download link.')
+ const code=await r.text()
+ try{await navigator.clipboard.writeText(code);msg.textContent=b.textContent.slice(5)+' copied'}
+ catch{box.hidden=false;box.value=code;box.focus();box.select();msg.textContent='Press Ctrl+C to copy the selected code.'}
+ }catch(e){msg.textContent=e.message}
+}
+</script></body></html>
