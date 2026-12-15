@@ -1,12 +1,14 @@
 # Relay
 
+[Open the live dashboard](https://dakshlohchab.github.io/relay-outreach/) · [Set up a private email agent](https://dakshlohchab.github.io/relay-outreach/setup.html)
+
 A personal summer internship outreach dashboard for a third-year Electrical Engineering student entering fourth year. It prepares separate introductions for company recruiters, public-sector training offices and university labs across VLSI, power systems, renewable energy, electronics, control and automation.
 
 ## Use the app
 
 The GitHub Pages build runs in a browser. It supports profiles, PDF résumés, contact import and export, customized drafts and opening Gmail or LinkedIn. The public site never has Gmail authority. Use the owner-only Google deployment for unattended email delivery. Data entered on one origin does not appear automatically on another.
 
-1. On the public site, choose **Email agent** and **Set up Google hosting**. The [installation page](docs/setup.html) has copy buttons when opened from Pages. You can also copy [the bundle](docs/Relay.gs) and [the manifest](docs/appsscript.json) from this repository.
+1. On the public site, choose **Email agent** and **Set up Google hosting**. The [installation page](https://dakshlohchab.github.io/relay-outreach/setup.html) has copy buttons when opened from Pages. You can also copy [the bundle](docs/Relay.gs) and [the manifest](docs/appsscript.json) from this repository.
 2. In a new [Apps Script](https://script.google.com/home) project, replace Code.gs with the entire bundle. In Project Settings, show appsscript.json in the editor. Replace that file with the manifest. Save both files. The manifest enables Drive v3 for the temporary attachment. For a custom Google Cloud project, also enable its Drive API.
 3. Choose **Deploy → New deployment → Web app**. Execute as **Me**, with access set to **Only myself**. Review Google's permissions. Bookmark the URL ending in /exec. Keep the project private. Never paste passwords, tokens, contacts, uploaded résumés or private deployment details into this repository.
 4. Open the private dashboard. Complete the profile and add a PDF up to 5 MB. Import the relevant contacts. Use your own address in a test campaign before starting outreach. Verify sender, text and attachment.
